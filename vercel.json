@@ -31,6 +31,10 @@
       "dest": "/api/robots.js"
     },
     {
+      "src": "/(washing-machine-repair-nairobi|fridge-repair-nairobi|generator-repair-nairobi|solar-installation-nairobi|ac-repair-nairobi|areas)/?",
+      "dest": "/$1/index.html"
+    },
+    {
       "src": "/(.*)",
       "dest": "/$1"
     }

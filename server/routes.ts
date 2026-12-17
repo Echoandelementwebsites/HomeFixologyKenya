@@ -29,6 +29,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.type("application/xml");
     const today = new Date().toISOString().split('T')[0];
 
+    const pages = ["washing-machine-repair-nairobi", "fridge-repair-nairobi", "generator-repair-nairobi", "solar-installation-nairobi", "ac-repair-nairobi", "areas"]
+      .map((slug) => `
+  <url>
+    <loc>${baseUrl}/${slug}/</loc>
+    <lastmod>${today}</lastmod>
+  </url>`)
+      .join("");
+
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -36,7 +44,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-  </url>
+  </url>${pages}
 </urlset>`;
     res.send(sitemap);
   });
