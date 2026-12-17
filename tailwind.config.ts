@@ -11,7 +11,14 @@ export default {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      fontFamily: {
+        sans: ["Manrope", "Helvetica", "Arial", "sans-serif"],
+      },
       colors: {
+        ink: { DEFAULT: "#19272B", soft: "#223035" },
+        teal: { DEFAULT: "#4D6C77", dark: "#3B545D" },
+        lime: "#C6E76C",
+        mist: "#DCE3E4",
         background: "var(--background)",
         foreground: "var(--foreground)",
         card: {

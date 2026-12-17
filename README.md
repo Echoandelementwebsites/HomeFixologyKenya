@@ -5,7 +5,7 @@ A professional single-page website for appliance repair services in Nairobi, Ken
 ## Features
 
 - Professional landing page with service information
-- Contact form for service requests
+- WhatsApp, phone and email contact
 - Responsive design for mobile and desktop
 - Service sections for washing machine and refrigerator repair
 - Modern UI with shadcn/ui components
@@ -67,21 +67,9 @@ This project is configured for deployment on Vercel with the following setup:
 The project includes a `vercel.json` configuration file that:
 
 - Builds the frontend using Vite
-- Sets up serverless functions for API endpoints
-- Configures routing for SPA and API requests
+- Sets up serverless functions for the sitemap and robots.txt
+- Routes each pre-rendered page
 - Serves static files from the `dist/public` directory
-
-### API Endpoints
-
-- `POST /api/service-request` - Submit a service request
-- `GET /api/service-requests` - Get all service requests (admin)
-
-### Environment Variables
-
-If you need to add environment variables (e.g., for database connections):
-
-1. In Vercel Dashboard: Go to Project Settings → Environment Variables
-2. Add your variables (e.g., `DATABASE_URL`, `API_KEY`, etc.)
 
 ### Build Process
 
@@ -101,13 +89,12 @@ To use a custom domain:
 
 ```
 ├── api/                    # Vercel serverless functions
-│   ├── service-request.js  # Service request submission
-│   └── service-requests.js # Get service requests
+│   ├── robots.js           # robots.txt
+│   └── sitemap.js          # sitemap.xml
 ├── client/                 # Frontend React application
 │   ├── public/            # Static assets
 │   └── src/               # React components and pages
 ├── server/                # Express.js backend (for local dev)
-├── shared/                # Shared TypeScript schemas
 └── vercel.json            # Vercel deployment configuration
 ```
 
@@ -115,7 +102,6 @@ To use a custom domain:
 
 - **Frontend**: React, TypeScript, Tailwind CSS, shadcn/ui
 - **Backend**: Express.js, Node.js
-- **Database**: In-memory storage (ready for PostgreSQL)
 - **Deployment**: Vercel with serverless functions
 - **Build Tools**: Vite, esbuild
 

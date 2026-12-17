@@ -15,20 +15,16 @@
   ],
   "routes": [
     {
-      "src": "/api/service-request",
-      "dest": "/api/service-request.js"
-    },
-    {
-      "src": "/api/service-requests",
-      "dest": "/api/service-requests.js"
-    },
-    {
       "src": "/sitemap.xml",
       "dest": "/api/sitemap.js"
     },
     {
       "src": "/robots.txt",
       "dest": "/api/robots.js"
+    },
+    {
+      "src": "/(washing-machine-repair-nairobi|fridge-repair-nairobi|generator-repair-nairobi|solar-installation-nairobi|ac-repair-nairobi|areas)/?",
+      "dest": "/$1/index.html"
     },
     {
       "src": "/(.*)",
