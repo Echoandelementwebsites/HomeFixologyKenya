@@ -15,14 +15,6 @@
   ],
   "routes": [
     {
-      "src": "/api/service-request",
-      "dest": "/api/service-request.js"
-    },
-    {
-      "src": "/api/service-requests",
-      "dest": "/api/service-requests.js"
-    },
-    {
       "src": "/sitemap.xml",
       "dest": "/api/sitemap.js"
     },
