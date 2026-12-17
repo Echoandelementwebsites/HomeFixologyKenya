@@ -5,7 +5,7 @@ import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from "@/components/ui/accordion";
 import {
-  BookingBand, CallStrip, Footer, Header, Kicker, PageTitle, Process, btnLine, btnTeal, container,
+  BookingBand, CallStrip, Footer, Header, Kicker, PageTitle, Process, btnLine, btnBrand, container,
 } from "@/components/site/shared";
 import { SERVICE_PAGES } from "@/lib/service-pages";
 import { AREAS, NEW_TAB, PHONE_HREF, SERVICES, whatsappLink } from "@/lib/site";
@@ -33,7 +33,7 @@ export default function ServicePage({ slug }: { slug: string }) {
                   href={`/${s.slug}/`}
                   aria-current={s.slug === slug ? "page" : undefined}
                   className={`flex items-center justify-between rounded-md px-5 py-4 font-bold ${
-                    s.slug === slug ? "bg-ink text-white" : "bg-mist hover:bg-lime"
+                    s.slug === slug ? "bg-ink text-white" : "bg-mist hover:bg-highlight"
                   }`}
                 >
                   {s.name}<ArrowRight size={16} />
@@ -44,7 +44,7 @@ export default function ServicePage({ slug }: { slug: string }) {
               <p className="mb-3 text-2xl font-extrabold">Need help now?</p>
               <p className="mb-6 text-white/70">Tell us what has happened and where you are.</p>
               <div className="flex flex-col gap-3">
-                <a href={whatsappLink(service.name)} {...NEW_TAB} className={btnTeal}><FaWhatsapp size={18} />WhatsApp Us</a>
+                <a href={whatsappLink(service.name)} {...NEW_TAB} className={btnBrand}><FaWhatsapp size={18} />WhatsApp Us</a>
                 <a href={PHONE_HREF} className={btnLine}><Phone size={16} />Call Now</a>
               </div>
             </div>
@@ -68,7 +68,7 @@ export default function ServicePage({ slug }: { slug: string }) {
             </div>
 
             <div className="mb-12 grid md:grid-cols-2">
-              <div className="bg-lime p-8">
+              <div className="bg-highlight p-8">
                 <h2 className="mb-4 text-2xl font-extrabold">{page.checksTitle}</h2>
                 <ul className="space-y-3">
                   {page.checks.map((c) => (
@@ -77,7 +77,7 @@ export default function ServicePage({ slug }: { slug: string }) {
                 </ul>
               </div>
               <div className="bg-ink p-8 text-white">
-                <BadgeCheck size={44} strokeWidth={1.2} className="mb-4 text-lime" />
+                <BadgeCheck size={44} strokeWidth={1.2} className="mb-4 text-highlight" />
                 <h2 className="mb-3 text-2xl font-extrabold">90-day warranty</h2>
                 <p className="mb-4 text-white/80">Our work carries a 90-day warranty on parts and labour. Same-day service is available.</p>
                 <p className="text-sm text-white/60">We cover {AREAS.join(", ")} and more of Nairobi.</p>

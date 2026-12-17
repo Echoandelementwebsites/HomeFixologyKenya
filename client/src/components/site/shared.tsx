@@ -17,7 +17,7 @@ export const NAV = [
 export const container = "mx-auto w-full max-w-[1320px] px-5";
 export const btn =
   "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-colors";
-export const btnTeal = `${btn} bg-teal text-white hover:bg-teal-dark`;
+export const btnBrand = `${btn} bg-brand text-white hover:bg-brand-dark`;
 export const btnLine = `${btn} border border-white/40 text-white hover:bg-white hover:text-ink`;
 
 export function Kicker({ children }: { children: ReactNode }) {
@@ -32,7 +32,7 @@ export function Kicker({ children }: { children: ReactNode }) {
 function Logo() {
   return (
     <a href="/" className="flex items-center gap-2 text-lg font-extrabold text-white sm:text-xl">
-      <Bolt className="shrink-0 text-lime" size={26} />
+      <Bolt className="shrink-0 text-highlight" size={26} />
       Home &amp; Office Fixology
     </a>
   );
@@ -59,10 +59,10 @@ export function Header() {
         <div className="hidden bg-ink/60 text-xs md:block">
           <div className={`${container} flex items-center justify-between`}>
             <div className="flex gap-10 py-2">
-              <span className="flex items-center gap-2"><MapPin size={14} className="text-lime" />{ADDRESS}, Nairobi</span>
-              <span className="flex items-center gap-2"><Clock size={14} className="text-lime" />Mon - Fri 8:00 - 18:00, Sat 12:00 - 16:00</span>
+              <span className="flex items-center gap-2"><MapPin size={14} className="text-highlight" />{ADDRESS}, Nairobi</span>
+              <span className="flex items-center gap-2"><Clock size={14} className="text-highlight" />Mon - Fri 8:00 - 18:00, Sat 12:00 - 16:00</span>
             </div>
-            <a href={whatsappLink()} {...NEW_TAB} className="self-stretch bg-teal px-5 py-2 font-bold hover:bg-teal-dark">
+            <a href={whatsappLink()} {...NEW_TAB} className="self-stretch bg-brand px-5 py-2 font-bold hover:bg-brand-dark">
               Book a Repair
             </a>
           </div>
@@ -72,11 +72,11 @@ export function Header() {
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
           {NAV.map((n) => (
-            <a key={n.href} href={n.href} className="text-sm font-bold hover:text-lime">{n.label}</a>
+            <a key={n.href} href={n.href} className="text-sm font-bold hover:text-highlight">{n.label}</a>
           ))}
         </nav>
-        <a href={PHONE_HREF} className="hidden items-center gap-2 text-sm font-bold hover:text-lime lg:flex">
-          <Phone size={16} className="text-lime" />{PHONE}
+        <a href={PHONE_HREF} className="hidden items-center gap-2 text-sm font-bold hover:text-highlight lg:flex">
+          <Phone size={16} className="text-highlight" />{PHONE}
         </a>
         <button
           type="button"
@@ -116,12 +116,12 @@ export function BookingBand({ initial = "" }: { initial?: string }) {
           aria-label="What needs fixing?"
           value={service}
           onChange={(e) => setService(e.target.value)}
-          className="w-full border-b border-white/30 bg-ink py-3 text-lg text-white focus:border-lime focus:outline-none"
+          className="w-full border-b border-white/30 bg-ink py-3 text-lg text-white focus:border-highlight focus:outline-none"
         >
           <option value="">What needs fixing?</option>
           {SERVICES.map((s) => <option key={s.name}>{s.name}</option>)}
         </select>
-        <button type="submit" className={`${btnTeal} lg:px-10`}><FaWhatsapp size={18} />Send on WhatsApp</button>
+        <button type="submit" className={`${btnBrand} lg:px-10`}><FaWhatsapp size={18} />Send on WhatsApp</button>
       </form>
     </section>
   );
@@ -136,9 +136,9 @@ export function PageTitle({ heading, lead, crumb, image }: { heading: string; le
         <p className="mx-auto max-w-2xl text-white/80">{lead}</p>
       </div>
       <nav aria-label="Breadcrumb" className="relative border-t border-white/10 py-3 text-xs">
-        <a href="/" className="hover:text-lime">Home</a>
+        <a href="/" className="hover:text-highlight">Home</a>
         <span aria-hidden className="mx-3 text-white/40">&gt;</span>
-        <span aria-current="page" className="text-lime">{crumb}</span>
+        <span aria-current="page" className="text-highlight">{crumb}</span>
       </nav>
     </section>
   );
@@ -168,7 +168,7 @@ export function Process() {
         <ol className="grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
             <li key={s.title} className="bg-ink-soft p-8">
-              <span className="mb-6 grid h-12 w-12 place-items-center rounded-full bg-lime font-extrabold text-ink">{i + 1}</span>
+              <span className="mb-6 grid h-12 w-12 place-items-center rounded-full bg-highlight font-extrabold text-ink">{i + 1}</span>
               <h3 className="mb-2 text-xl font-bold">{s.title}</h3>
               <p className="text-white/70">{s.text}</p>
             </li>
@@ -181,12 +181,12 @@ export function Process() {
 
 export function CallStrip() {
   return (
-    <section className="bg-lime py-10 text-ink">
+    <section className="bg-highlight py-10 text-ink">
       <div className={`${container} flex flex-col items-start justify-between gap-5 md:flex-row md:items-center`}>
         <h2 className="flex items-center gap-3 text-2xl font-extrabold">
           <CheckCircle2 className="shrink-0" />Appliance repair in Nairobi with a 90-day warranty
         </h2>
-        <a href={whatsappLink()} {...NEW_TAB} className={btnTeal}><FaWhatsapp size={18} />Book a Repair</a>
+        <a href={whatsappLink()} {...NEW_TAB} className={btnBrand}><FaWhatsapp size={18} />Book a Repair</a>
       </div>
     </section>
   );
@@ -207,36 +207,36 @@ export function Footer() {
         <div>
           <h2 className={heading}>Company</h2>
           <ul className="space-y-2">
-            {NAV.map((n) => <li key={n.href}><a href={n.href} className="hover:text-lime">{n.label}</a></li>)}
+            {NAV.map((n) => <li key={n.href}><a href={n.href} className="hover:text-highlight">{n.label}</a></li>)}
           </ul>
         </div>
         <div>
           <h2 className={heading}>Our Services</h2>
           <ul className="space-y-2">
             {SERVICES.map((s) => (
-              <li key={s.name}><a href={`/${s.slug}/`} className="hover:text-lime">{s.name}</a></li>
+              <li key={s.name}><a href={`/${s.slug}/`} className="hover:text-highlight">{s.name}</a></li>
             ))}
           </ul>
         </div>
         <address className="space-y-5 not-italic">
           <div>
-            <p className="flex items-center gap-2 font-bold text-white"><Clock size={16} className="text-lime" />We're Open</p>
+            <p className="flex items-center gap-2 font-bold text-white"><Clock size={16} className="text-highlight" />We're Open</p>
             {HOURS.map((h) => (
               <p key={h.days} className="flex justify-between gap-4"><span>{h.days}</span><span>{h.time}</span></p>
             ))}
           </div>
           <div>
-            <p className="flex items-center gap-2 font-bold text-white"><MapPin size={16} className="text-lime" />Our Location</p>
+            <p className="flex items-center gap-2 font-bold text-white"><MapPin size={16} className="text-highlight" />Our Location</p>
             <p>{ADDRESS}, Nairobi</p>
           </div>
           <div>
-            <p className="flex items-center gap-2 font-bold text-white"><Phone size={16} className="text-lime" />Call Us</p>
-            <a href={PHONE_HREF} className="block hover:text-lime">{PHONE}</a>
-            <a href={whatsappLink()} {...NEW_TAB} className="mt-1 flex items-center gap-2 hover:text-lime"><FaWhatsapp size={16} />Chat on WhatsApp</a>
+            <p className="flex items-center gap-2 font-bold text-white"><Phone size={16} className="text-highlight" />Call Us</p>
+            <a href={PHONE_HREF} className="block hover:text-highlight">{PHONE}</a>
+            <a href={whatsappLink()} {...NEW_TAB} className="mt-1 flex items-center gap-2 hover:text-highlight"><FaWhatsapp size={16} />Chat on WhatsApp</a>
           </div>
           <div>
-            <p className="flex items-center gap-2 font-bold text-white"><Mail size={16} className="text-lime" />Email Us</p>
-            <a href={`mailto:${EMAIL}`} className="break-all hover:text-lime">{EMAIL}</a>
+            <p className="flex items-center gap-2 font-bold text-white"><Mail size={16} className="text-highlight" />Email Us</p>
+            <a href={`mailto:${EMAIL}`} className="break-all hover:text-highlight">{EMAIL}</a>
           </div>
         </address>
       </div>

@@ -5,7 +5,7 @@ import { BadgeCheck, CheckCircle2, Headset, Phone, Plus, Power, Refrigerator, Su
 import { FaWhatsapp } from "react-icons/fa";
 import {
   BookingBand, CallStrip, Footer, Header, Kicker, Process, SectionTitle,
-  btnLine, btnTeal, container,
+  btnLine, btnBrand, container,
 } from "@/components/site/shared";
 import {
   ADDRESS, AREAS, FAQS, NEW_TAB, PHONE, PHONE_HREF, SERVICES, whatsappLink,
@@ -41,7 +41,7 @@ function Hero() {
             <span className="text-white/60">Homes</span> and Offices
           </h1>
           <div className="flex flex-wrap gap-3">
-            <a href={whatsappLink()} {...NEW_TAB} className={btnTeal}><FaWhatsapp size={18} />Book a Repair</a>
+            <a href={whatsappLink()} {...NEW_TAB} className={btnBrand}><FaWhatsapp size={18} />Book a Repair</a>
             <a href={PHONE_HREF} className={btnLine}><Phone size={16} />Call Now</a>
           </div>
         </div>
@@ -57,7 +57,7 @@ function PlusLink({ href, label, dark }: { href: string; label: string; dark?: b
       {...(href.startsWith("https:") ? NEW_TAB : {})}
       aria-label={label}
       className={`mt-auto grid h-9 w-9 place-items-center rounded-full border transition-colors ${
-        dark ? "border-ink/50 hover:bg-ink hover:text-white" : "border-white/50 hover:bg-lime hover:text-ink"
+        dark ? "border-ink/50 hover:bg-ink hover:text-white" : "border-white/50 hover:bg-highlight hover:text-ink"
       }`}
     >
       <Plus size={16} />
@@ -75,14 +75,14 @@ function Services() {
           return (
             <article key={s.name} className="relative flex flex-col items-start bg-ink-soft p-10">
               <span aria-hidden className="absolute right-10 top-10 text-2xl font-extrabold opacity-50">0{i + 1}</span>
-              <Icon size={56} strokeWidth={1} className="mb-5 text-lime" />
+              <Icon size={56} strokeWidth={1} className="mb-5 text-highlight" />
               <h3 className="mb-3 text-xl font-bold">{s.name}</h3>
               <p className="mb-6 text-white/70">{s.summary}</p>
               <PlusLink href={`/${s.slug}/`} label={`${s.name} in Nairobi`} />
             </article>
           );
         })}
-        <article className="flex flex-col items-start bg-lime p-10 text-ink">
+        <article className="flex flex-col items-start bg-highlight p-10 text-ink">
           <Headset size={56} strokeWidth={1} className="mb-5" />
           <h3 className="mb-3 text-xl font-bold">Contact Us</h3>
           <p className="mb-6">
@@ -113,7 +113,7 @@ function About() {
         <ul className="mb-8 grid gap-5 sm:grid-cols-2">
           {REASONS.map((r) => (
             <li key={r.title} className="flex gap-3">
-              <CheckCircle2 className="mt-0.5 shrink-0 text-teal" />
+              <CheckCircle2 className="mt-0.5 shrink-0 text-brand" />
               <div>
                 <h3 className="font-bold">{r.title}</h3>
                 <p className="text-sm text-slate-600">{r.text}</p>
@@ -126,8 +126,8 @@ function About() {
           {AREAS.map((a) => <li key={a} className="rounded-full bg-mist px-3 py-1 text-sm">{a}</li>)}
         </ul>
         <div className="flex flex-wrap items-center gap-5">
-          <a href={whatsappLink()} {...NEW_TAB} className={btnTeal}><FaWhatsapp size={18} />Book a Repair</a>
-          <a href="/areas/" className="font-bold text-teal underline">See the coverage map</a>
+          <a href={whatsappLink()} {...NEW_TAB} className={btnBrand}><FaWhatsapp size={18} />Book a Repair</a>
+          <a href="/areas/" className="font-bold text-brand underline">See the coverage map</a>
         </div>
       </div>
       <div className="relative min-h-[420px] overflow-hidden lg:rounded-bl-[60px]">
@@ -163,7 +163,7 @@ function Faults() {
               </div>
               <div className="p-8">
                 <h3 className="mb-4 border-b border-ink/30 pb-4 text-lg font-bold">
-                  <a href={`/${s.slug}/`} className="hover:text-teal">{s.name} in Nairobi</a>
+                  <a href={`/${s.slug}/`} className="hover:text-brand">{s.name} in Nairobi</a>
                 </h3>
                 <ul className="space-y-2 text-slate-700">
                   {s.faults.map((f) => <li key={f}>{f}</li>)}
@@ -172,10 +172,10 @@ function Faults() {
             </article>
           ))}
           <article className="flex flex-col items-start justify-center bg-ink p-10 text-white">
-            <BadgeCheck size={48} strokeWidth={1.2} className="mb-5 text-lime" />
+            <BadgeCheck size={48} strokeWidth={1.2} className="mb-5 text-highlight" />
             <h3 className="mb-3 text-2xl font-extrabold">Not sure what's wrong?</h3>
             <p className="mb-6 text-white/70">Describe the problem and we'll diagnose it.</p>
-            <a href={PHONE_HREF} className={btnTeal}><Phone size={16} />Call Now</a>
+            <a href={PHONE_HREF} className={btnBrand}><Phone size={16} />Call Now</a>
           </article>
         </div>
       </div>
