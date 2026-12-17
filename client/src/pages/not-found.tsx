@@ -25,7 +25,7 @@ export default function NotFound() {
 
           <div className="flex flex-col gap-3">
             <Link href="/">
-              <Button className="w-full bg-primary hover:bg-teal-dark text-white py-6 text-lg font-medium transition-all duration-200 flex items-center justify-center gap-2">
+              <Button className="w-full bg-primary hover:bg-brand-dark text-white py-6 text-lg font-medium transition-all duration-200 flex items-center justify-center gap-2">
                 <Home size={20} />
                 Return to Home
               </Button>

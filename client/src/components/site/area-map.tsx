@@ -36,7 +36,7 @@ export default function AreaMap() {
           .bindTooltip(area.name)
           .addTo(map!);
       });
-      L.marker(BASE_POINT, { icon: pin("★", "bg-lime text-ink"), title: "Our location", alt: "Our location", zIndexOffset: 1000 })
+      L.marker(BASE_POINT, { icon: pin("★", "bg-highlight text-ink"), title: "Our location", alt: "Our location", zIndexOffset: 1000 })
         .bindTooltip("Our location: Kingara Road")
         .addTo(map);
 

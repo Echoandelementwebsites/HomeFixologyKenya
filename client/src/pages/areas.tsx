@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Phone } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import AreaMap from "@/components/site/area-map";
-import { CallStrip, Footer, Header, Kicker, PageTitle, btnTeal, container } from "@/components/site/shared";
+import { CallStrip, Footer, Header, Kicker, PageTitle, btnBrand, container } from "@/components/site/shared";
 import { AREA_POINTS } from "@/lib/map-points";
 import { AREAS_PAGE } from "@/lib/service-pages";
 import { ADDRESS, HOURS, NEW_TAB, PHONE_HREF, SERVICES, whatsappLink } from "@/lib/site";
@@ -53,7 +53,7 @@ export default function AreasPage() {
               <h2 className="mb-3 text-2xl font-extrabold">What we do in your area</h2>
               <ul className="space-y-2">
                 {SERVICES.map((s) => (
-                  <li key={s.slug}><a href={`/${s.slug}/`} className="hover:text-lime">{s.name} in Nairobi</a></li>
+                  <li key={s.slug}><a href={`/${s.slug}/`} className="hover:text-highlight">{s.name} in Nairobi</a></li>
                 ))}
               </ul>
             </div>
@@ -68,8 +68,8 @@ export default function AreasPage() {
               <h2 className="mb-3 text-2xl font-extrabold">Book a visit</h2>
               <p className="mb-5 text-white/80">Send your area, the appliance and the fault. We are at {ADDRESS}.</p>
               <div className="flex flex-wrap gap-3">
-                <a href={whatsappLink()} {...NEW_TAB} className={btnTeal}><FaWhatsapp size={18} />WhatsApp Us</a>
-                <a href={PHONE_HREF} className={btnTeal}><Phone size={16} />Call Now</a>
+                <a href={whatsappLink()} {...NEW_TAB} className={btnBrand}><FaWhatsapp size={18} />WhatsApp Us</a>
+                <a href={PHONE_HREF} className={btnBrand}><Phone size={16} />Call Now</a>
               </div>
             </div>
           </div>

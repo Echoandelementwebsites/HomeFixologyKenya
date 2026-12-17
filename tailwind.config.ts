@@ -15,10 +15,10 @@ export default {
         sans: ["Manrope", "Helvetica", "Arial", "sans-serif"],
       },
       colors: {
-        ink: { DEFAULT: "#19272B", soft: "#223035" },
-        teal: { DEFAULT: "#4D6C77", dark: "#3B545D" },
-        lime: "#C6E76C",
-        mist: "#DCE3E4",
+        ink: { DEFAULT: "#14213A", soft: "#1C2C4A" },
+        brand: { DEFAULT: "#2460B8", dark: "#1B4A91" },
+        highlight: "#8FCBFF",
+        mist: "#DDE6F4",
         background: "var(--background)",
         foreground: "var(--foreground)",
         card: {
